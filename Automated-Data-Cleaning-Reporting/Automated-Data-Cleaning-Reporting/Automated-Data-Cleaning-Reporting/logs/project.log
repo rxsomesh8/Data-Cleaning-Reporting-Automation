@@ -1,0 +1,164 @@
+2026-08-15 18:25:55 | INFO | data_validation | Dataset loaded successfully: 8,160 rows, 19 columns
+2026-08-15 18:25:55 | INFO | data_validation | All required columns are present.
+2026-08-15 18:25:55 | INFO | data_validation | Quality report [before_cleaning]: {'stage': 'before_cleaning', 'total_rows': 8160, 'total_columns': 19, 'missing_values_total': 1022, 'duplicate_rows': 160, 'invalid_dates': 218, 'invalid_quantity': 118, 'invalid_unit_price': 74, 'invalid_discount': 87, 'invalid_sales': 0}
+2026-08-15 18:25:55 | INFO | data_cleaning | === Cleaning pipeline started ===
+2026-08-15 18:25:55 | INFO | data_cleaning | Duplicates: found 160 (1.96% of rows) — removed, 8160 -> 8000 rows
+2026-08-15 18:25:55 | INFO | data_cleaning | Text columns standardized (trimmed + consistent casing/category mapping).
+2026-08-15 18:25:55 | INFO | data_cleaning | Dates: 216 invalid/missing dates found, 216 rows removed.
+2026-08-15 18:25:55 | INFO | data_cleaning | Derived date fields created: Year, Month, Month_Name, Quarter, Day, Day_Name.
+2026-08-15 18:25:55 | INFO | data_cleaning | Quantity: 110 invalid rows (<=0 or non-numeric) removed.
+2026-08-15 18:25:55 | INFO | data_cleaning | Unit_Price: 70 negative values corrected via absolute value.
+2026-08-15 18:25:55 | INFO | data_cleaning | Discount: 85 out-of-range values clipped to [0, 100].
+2026-08-15 18:25:55 | INFO | data_cleaning | Numeric validation complete: 7784 -> 7674 rows.
+2026-08-15 18:25:55 | INFO | data_cleaning | Sales reconciliation: 630 rows did not match Quantity x Unit_Price x (1 - Discount/100); corrected to the formula value.
+2026-08-15 18:25:55 | INFO | data_cleaning | Missing values before treatment:
+Customer_Name    109
+Gender           238
+Age              305
+Discount         230
+2026-08-15 18:25:55 | INFO | data_cleaning | Missing values handled. Remaining missing cells: 0
+2026-08-15 18:25:55 | INFO | data_cleaning | === Cleaning pipeline finished: 7,674 clean rows remain ===
+2026-08-15 18:25:55 | INFO | data_validation | Quality report [after_cleaning]: {'stage': 'after_cleaning', 'total_rows': 7674, 'total_columns': 25, 'missing_values_total': 0, 'duplicate_rows': 0, 'invalid_dates': 0, 'invalid_quantity': 0, 'invalid_unit_price': 0, 'invalid_discount': 0, 'invalid_sales': 0}
+2026-08-15 18:25:55 | INFO | data_analysis | === Analysis started ===
+2026-08-15 18:25:55 | INFO | data_analysis | KPIs calculated: {'Total Revenue': np.float64(596948032.88), 'Total Orders': 7600, 'Total Quantity Sold': 34589, 'Average Order Value': np.float64(78545.79), 'Average Discount': np.float64(15.61), 'Number of Customers': 1776, 'Number of Products': 65, 'Repeat Customers': 1662}
+2026-08-15 18:25:55 | INFO | data_analysis | Product analysis complete (top/bottom performers, category & sub-category rollups).
+2026-08-15 18:25:55 | INFO | data_analysis | Customer analysis complete.
+2026-08-15 18:25:55 | INFO | data_analysis | Geographic analysis complete.
+2026-08-15 18:25:55 | INFO | data_analysis | Time-based analysis complete (daily, monthly, quarterly, yearly).
+2026-08-15 18:25:55 | INFO | data_analysis | === Analysis finished ===
+2026-08-15 18:25:55 | INFO | visualization | === Visualization generation started ===
+2026-08-15 18:25:55 | INFO | visualization | Saved chart: monthly_sales.png
+2026-08-15 18:25:56 | INFO | visualization | Saved chart: category_sales.png
+2026-08-15 18:25:56 | INFO | visualization | Saved chart: top_products.png
+2026-08-15 18:25:56 | INFO | visualization | Saved chart: regional_sales.png
+2026-08-15 18:25:56 | INFO | visualization | Saved chart: payment_method.png
+2026-08-15 18:25:56 | INFO | visualization | Saved chart: order_status.png
+2026-08-15 18:25:57 | INFO | visualization | Saved chart: monthly_order_count.png
+2026-08-15 18:25:57 | INFO | visualization | Saved chart: customer_sales_distribution.png
+2026-08-15 18:25:57 | INFO | visualization | === Visualization generation finished: 8 charts saved ===
+2026-08-15 18:25:57 | INFO | report_generation | === Excel report generation started ===
+2026-08-15 18:25:57 | INFO | report_generation | Executive Summary sheet built.
+2026-08-15 18:25:57 | INFO | report_generation | Data Quality sheet built.
+2026-08-15 18:25:57 | ERROR | main | Unexpected error: object of type 'float' has no len()
+Traceback (most recent call last):
+  File "/home/claude/Automated-Data-Cleaning-Reporting/main.py", line 77, in main
+    generate_excel_report(df_clean, analysis, quality_before, quality_after)
+  File "/home/claude/Automated-Data-Cleaning-Reporting/scripts/report_generation.py", line 227, in generate_excel_report
+    build_monthly_analysis(wb, analysis["time"]["monthly"])
+  File "/home/claude/Automated-Data-Cleaning-Reporting/scripts/report_generation.py", line 176, in build_monthly_analysis
+    _write_dataframe(ws, df, start_row=3, currency_cols=["Revenue", "Average_Order_Value"],
+  File "/home/claude/Automated-Data-Cleaning-Reporting/scripts/report_generation.py", line 68, in _write_dataframe
+    _autosize_columns(ws, df)
+  File "/home/claude/Automated-Data-Cleaning-Reporting/scripts/report_generation.py", line 46, in _autosize_columns
+    max_len = max(df[col].astype(str).map(len).max() if len(df) else 0, len(str(col)))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/pandas/core/series.py", line 4675, in map
+    new_values = self._map_values(func, na_action=na_action)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/pandas/core/base.py", line 1020, in _map_values
+    return arr.map(mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/pandas/core/arrays/base.py", line 2744, in map
+    return map_array(self, mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/pandas/core/algorithms.py", line 1710, in map_array
+    return lib.map_infer(values, mapper)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/lib.pyx", line 3071, in pandas._libs.lib.map_infer
+TypeError: object of type 'float' has no len()
+2026-08-15 18:26:06 | INFO | data_validation | Dataset loaded successfully: 8,160 rows, 19 columns
+2026-08-15 18:26:06 | INFO | data_validation | All required columns are present.
+2026-08-15 18:26:06 | INFO | data_validation | Quality report [before_cleaning]: {'stage': 'before_cleaning', 'total_rows': 8160, 'total_columns': 19, 'missing_values_total': 1022, 'duplicate_rows': 160, 'invalid_dates': 218, 'invalid_quantity': 118, 'invalid_unit_price': 74, 'invalid_discount': 87, 'invalid_sales': 0}
+2026-08-15 18:26:06 | INFO | data_cleaning | === Cleaning pipeline started ===
+2026-08-15 18:26:06 | INFO | data_cleaning | Duplicates: found 160 (1.96% of rows) — removed, 8160 -> 8000 rows
+2026-08-15 18:26:06 | INFO | data_cleaning | Text columns standardized (trimmed + consistent casing/category mapping).
+2026-08-15 18:26:06 | INFO | data_cleaning | Dates: 216 invalid/missing dates found, 216 rows removed.
+2026-08-15 18:26:06 | INFO | data_cleaning | Derived date fields created: Year, Month, Month_Name, Quarter, Day, Day_Name.
+2026-08-15 18:26:06 | INFO | data_cleaning | Quantity: 110 invalid rows (<=0 or non-numeric) removed.
+2026-08-15 18:26:06 | INFO | data_cleaning | Unit_Price: 70 negative values corrected via absolute value.
+2026-08-15 18:26:06 | INFO | data_cleaning | Discount: 85 out-of-range values clipped to [0, 100].
+2026-08-15 18:26:06 | INFO | data_cleaning | Numeric validation complete: 7784 -> 7674 rows.
+2026-08-15 18:26:06 | INFO | data_cleaning | Sales reconciliation: 630 rows did not match Quantity x Unit_Price x (1 - Discount/100); corrected to the formula value.
+2026-08-15 18:26:06 | INFO | data_cleaning | Missing values before treatment:
+Customer_Name    109
+Gender           238
+Age              305
+Discount         230
+2026-08-15 18:26:06 | INFO | data_cleaning | Missing values handled. Remaining missing cells: 0
+2026-08-15 18:26:06 | INFO | data_cleaning | === Cleaning pipeline finished: 7,674 clean rows remain ===
+2026-08-15 18:26:06 | INFO | data_validation | Quality report [after_cleaning]: {'stage': 'after_cleaning', 'total_rows': 7674, 'total_columns': 25, 'missing_values_total': 0, 'duplicate_rows': 0, 'invalid_dates': 0, 'invalid_quantity': 0, 'invalid_unit_price': 0, 'invalid_discount': 0, 'invalid_sales': 0}
+2026-08-15 18:26:06 | INFO | data_analysis | === Analysis started ===
+2026-08-15 18:26:06 | INFO | data_analysis | KPIs calculated: {'Total Revenue': np.float64(596948032.88), 'Total Orders': 7600, 'Total Quantity Sold': 34589, 'Average Order Value': np.float64(78545.79), 'Average Discount': np.float64(15.61), 'Number of Customers': 1776, 'Number of Products': 65, 'Repeat Customers': 1662}
+2026-08-15 18:26:06 | INFO | data_analysis | Product analysis complete (top/bottom performers, category & sub-category rollups).
+2026-08-15 18:26:06 | INFO | data_analysis | Customer analysis complete.
+2026-08-15 18:26:06 | INFO | data_analysis | Geographic analysis complete.
+2026-08-15 18:26:07 | INFO | data_analysis | Time-based analysis complete (daily, monthly, quarterly, yearly).
+2026-08-15 18:26:07 | INFO | data_analysis | === Analysis finished ===
+2026-08-15 18:26:07 | INFO | visualization | === Visualization generation started ===
+2026-08-15 18:26:07 | INFO | visualization | Saved chart: monthly_sales.png
+2026-08-15 18:26:07 | INFO | visualization | Saved chart: category_sales.png
+2026-08-15 18:26:07 | INFO | visualization | Saved chart: top_products.png
+2026-08-15 18:26:08 | INFO | visualization | Saved chart: regional_sales.png
+2026-08-15 18:26:08 | INFO | visualization | Saved chart: payment_method.png
+2026-08-15 18:26:08 | INFO | visualization | Saved chart: order_status.png
+2026-08-15 18:26:08 | INFO | visualization | Saved chart: monthly_order_count.png
+2026-08-15 18:26:08 | INFO | visualization | Saved chart: customer_sales_distribution.png
+2026-08-15 18:26:08 | INFO | visualization | === Visualization generation finished: 8 charts saved ===
+2026-08-15 18:26:08 | INFO | report_generation | === Excel report generation started ===
+2026-08-15 18:26:08 | INFO | report_generation | Executive Summary sheet built.
+2026-08-15 18:26:08 | INFO | report_generation | Data Quality sheet built.
+2026-08-15 18:26:08 | INFO | report_generation | Monthly Analysis sheet built.
+2026-08-15 18:26:09 | INFO | report_generation | Product Analysis sheet built.
+2026-08-15 18:26:09 | INFO | report_generation | Category Analysis sheet built.
+2026-08-15 18:26:09 | INFO | report_generation | Regional Analysis sheet built.
+2026-08-15 18:26:15 | INFO | report_generation | Cleaned Data sheet built (7,674 rows).
+2026-08-15 18:26:17 | INFO | report_generation | === Excel report generation finished: /home/claude/Automated-Data-Cleaning-Reporting/reports/automated_report.xlsx ===
+2026-08-15 18:26:17 | INFO | main | Pipeline completed successfully.
+2026-08-16 00:03:47 | INFO | data_validation | Dataset loaded successfully: 8,160 rows, 19 columns
+2026-08-16 00:03:47 | INFO | data_validation | All required columns are present.
+2026-08-16 00:03:47 | INFO | data_validation | Quality report [before_cleaning]: {'stage': 'before_cleaning', 'total_rows': 8160, 'total_columns': 19, 'missing_values_total': 1022, 'duplicate_rows': 160, 'invalid_dates': 218, 'invalid_quantity': 118, 'invalid_unit_price': 74, 'invalid_discount': 87, 'invalid_sales': 0}
+2026-08-16 00:03:47 | INFO | data_cleaning | === Cleaning pipeline started ===
+2026-08-16 00:03:47 | INFO | data_cleaning | Duplicates: found 160 (1.96% of rows) — removed, 8160 -> 8000 rows
+2026-08-16 00:03:47 | INFO | data_cleaning | Text columns standardized (trimmed + consistent casing/category mapping).
+2026-08-16 00:03:47 | INFO | data_cleaning | Dates: 216 invalid/missing dates found, 216 rows removed.
+2026-08-16 00:03:47 | INFO | data_cleaning | Derived date fields created: Year, Month, Month_Name, Quarter, Day, Day_Name.
+2026-08-16 00:03:47 | INFO | data_cleaning | Quantity: 110 invalid rows (<=0 or non-numeric) removed.
+2026-08-16 00:03:47 | INFO | data_cleaning | Unit_Price: 70 negative values corrected via absolute value.
+2026-08-16 00:03:47 | INFO | data_cleaning | Discount: 85 out-of-range values clipped to [0, 100].
+2026-08-16 00:03:47 | INFO | data_cleaning | Numeric validation complete: 7784 -> 7674 rows.
+2026-08-16 00:03:47 | INFO | data_cleaning | Sales reconciliation: 630 rows did not match Quantity x Unit_Price x (1 - Discount/100); corrected to the formula value.
+2026-08-16 00:03:47 | INFO | data_cleaning | Missing values before treatment:
+Customer_Name    109
+Gender           238
+Age              305
+Discount         230
+2026-08-16 00:03:47 | INFO | data_cleaning | Missing values handled. Remaining missing cells: 0
+2026-08-16 00:03:47 | INFO | data_cleaning | === Cleaning pipeline finished: 7,674 clean rows remain ===
+2026-08-16 00:03:47 | INFO | data_validation | Quality report [after_cleaning]: {'stage': 'after_cleaning', 'total_rows': 7674, 'total_columns': 25, 'missing_values_total': 0, 'duplicate_rows': 0, 'invalid_dates': 0, 'invalid_quantity': 0, 'invalid_unit_price': 0, 'invalid_discount': 0, 'invalid_sales': 0}
+2026-08-16 00:03:47 | INFO | data_analysis | === Analysis started ===
+2026-08-16 00:03:47 | INFO | data_analysis | KPIs calculated: {'Total Revenue': np.float64(596948032.88), 'Total Orders': 7600, 'Total Quantity Sold': 34589, 'Average Order Value': np.float64(78545.79), 'Average Discount': np.float64(15.61), 'Number of Customers': 1776, 'Number of Products': 65, 'Repeat Customers': 1662}
+2026-08-16 00:03:47 | INFO | data_analysis | Product analysis complete (top/bottom performers, category & sub-category rollups).
+2026-08-16 00:03:47 | INFO | data_analysis | Customer analysis complete.
+2026-08-16 00:03:47 | INFO | data_analysis | Geographic analysis complete.
+2026-08-16 00:03:47 | INFO | data_analysis | Time-based analysis complete (daily, monthly, quarterly, yearly).
+2026-08-16 00:03:47 | INFO | data_analysis | === Analysis finished ===
+2026-08-16 00:03:47 | INFO | visualization | === Visualization generation started ===
+2026-08-16 00:03:47 | INFO | visualization | Saved chart: monthly_sales.png
+2026-08-16 00:03:48 | INFO | visualization | Saved chart: category_sales.png
+2026-08-16 00:03:48 | INFO | visualization | Saved chart: top_products.png
+2026-08-16 00:03:48 | INFO | visualization | Saved chart: regional_sales.png
+2026-08-16 00:03:48 | INFO | visualization | Saved chart: payment_method.png
+2026-08-16 00:03:48 | INFO | visualization | Saved chart: order_status.png
+2026-08-16 00:03:49 | INFO | visualization | Saved chart: monthly_order_count.png
+2026-08-16 00:03:49 | INFO | visualization | Saved chart: customer_sales_distribution.png
+2026-08-16 00:03:49 | INFO | visualization | === Visualization generation finished: 8 charts saved ===
+2026-08-16 00:03:49 | INFO | report_generation | === Excel report generation started ===
+2026-08-16 00:03:49 | INFO | report_generation | Executive Summary sheet built.
+2026-08-16 00:03:49 | INFO | report_generation | Data Quality sheet built.
+2026-08-16 00:03:49 | INFO | report_generation | Monthly Analysis sheet built.
+2026-08-16 00:03:49 | INFO | report_generation | Product Analysis sheet built.
+2026-08-16 00:03:49 | INFO | report_generation | Category Analysis sheet built.
+2026-08-16 00:03:49 | INFO | report_generation | Regional Analysis sheet built.
+2026-08-16 00:03:53 | INFO | report_generation | Cleaned Data sheet built (7,674 rows).
+2026-08-16 00:03:54 | INFO | report_generation | === Excel report generation finished: C:\Users\Kanwal Kishore\Downloads\Automated-Data-Cleaning-Reporting\Automated-Data-Cleaning-Reporting\reports\automated_report.xlsx ===
+2026-08-16 00:03:54 | INFO | main | Pipeline completed successfully.
